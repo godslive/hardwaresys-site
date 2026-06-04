@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why hardwaresys — About</title>
+  <meta name="description" content="Eight years sourcing servers from Shenzhen. Three-tier QC, OEM packaging, IOR/EOR in GCC and Africa. ISO 9001 audited.">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/fullwidth.css">
+
+  <style>
+    /* ── SVG animation keyframes ── */
+    @keyframes shzPulse1 {
+      0%   { r: 14; opacity: 0.5; }
+      50%  { r: 22; opacity: 0.2; }
+      100% { r: 14; opacity: 0.5; }
+    }
+    @keyframes shzPulse2 {
+      0%   { r: 26; opacity: 0.3; }
+      50%  { r: 38; opacity: 0.08; }
+      100% { r: 26; opacity: 0.3; }
+    }
+    @keyframes shzGlow {
+      0%   { opacity: 0.9; }
+      50%  { opacity: 1; }
+      100% { opacity: 0.9; }
+    }
+    @keyframes routeDash {
+      to { stroke-dashoffset: -20; }
+    }
+
+    /* ── Responsive: 1024px ── */
+    @media (max-width: 1024px) {
+      /* Hero */
+      section[data-s="hero"] h1 {
+        font-size: 48px !important;
+      }
+      /* Story grid */
+      div[data-g="story"] {
+        grid-template-columns: 1fr !important;
+      }
+      /* QC tiers */
+      div[data-g="tiers"] {
+        grid-template-columns: 1fr !important;
+      }
+      /* OEM grid */
+      div[data-g="oem"] {
+        grid-template-columns: 1fr !important;
+      }
+      /* Warehouse thumbnails */
+      div[data-g="wh-thumbs"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      /* Map lead-time cards */
+      div[data-g="lead"] {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+      /* Team grid */
+      div[data-g="team"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      /* Compliance grid */
+      div[data-g="compliance"] {
+        grid-template-columns: 1fr !important;
+      }
+      /* Industries grid */
+      div[data-g="industries"] {
+        grid-template-columns: 1fr 1fr !important;
+      }
+      /* Pricing points */
+      div[data-g="pricing-pts"] {
+        grid-template-columns: 1fr !important;
+      }
+      /* Metrics */
+      section[data-s="metrics"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    /* ── Responsive: 600px ── */
+    @media (max-width: 600px) {
+      section, div[data-s] {
+        padding-left: 22px !important;
+        padding-right: 22px !important;
+      }
+      section[data-s="hero"] h1 {
+        font-size: 36px !important;
+      }
+      section[data-s="hero"] {
+        padding-top: 64px !important;
+        padding-bottom: 48px !important;
+      }
+      section[data-s="metrics"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      section[data-s="metrics"] p[style*="font-size:42px"] {
+        font-size: 28px !important;
+      }
+      div[data-g="story"] {
+        grid-template-columns: 1fr !important;
+      }
+      div[data-g="tiers"] {
+        grid-template-columns: 1fr !important;
+      }
+      div[data-g="oem"] {
+        grid-template-columns: 1fr !important;
+      }
+      div[data-g="wh-thumbs"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      div[data-g="lead"] {
+        grid-template-columns: 1fr !important;
+      }
+      div[data-g="team"] {
+        grid-template-columns: 1fr !important;
+      }
+      div[data-g="compliance"] {
+        grid-template-columns: 1fr !important;
+      }
+      div[data-g="industries"] {
+        grid-template-columns: 1fr !important;
+      }
+      div[data-g="pricing-pts"] {
+        grid-template-columns: 1fr !important;
+      }
+      h2[style*="font-size:40px"],
+      h2[style*="font-size:36px"] {
+        font-size: 26px !important;
+      }
+      h2[style*="font-size:48px"] {
+        font-size: 32px !important;
+      }
+      section[data-s="cta"] h2 {
+        font-size: 32px !important;
+      }
+    }
+  </style>
+</head>
+<body data-page="why-us">
+  <div class="hw-wrap"><div class="hw-frame">
+    <div id="hw-alert"></div>
+    <header id="hw-header"></header>
+
+    <!-- =====================================================================
+         SECTION 1: HERO
+         ===================================================================== -->
+    <section data-s="hero" style="padding:96px 36px 64px;text-align:center">
+      <div style="max-width:780px;margin:0 auto">
+        <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 22px;display:inline-flex;align-items:center;gap:10px">
+          <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+          About hardwaresys &middot; est. 2017
+        </p>
+        <h1 style="font-size:68px;line-height:0.98;font-weight:800;letter-spacing:-0.045em;margin:0 0 22px">
+          We don't ship boxes.<br><span style="color:#0F4C4C">We ship trust.</span>
+        </h1>
+        <p style="font-size:18px;line-height:1.55;color:#4B5563;max-width:620px;margin:0 auto 32px">
+          Eight years sourcing server and networking hardware from Shenzhen. Three QC tiers we adjust per project. One contract from BOM to your door.
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="/quote/" style="text-decoration:none">
+            <button style="background:#D97757;color:#fff;border:none;font-family:inherit;font-size:15px;font-weight:500;padding:14px 24px;border-radius:7px;cursor:pointer;transition:transform 0.15s ease,box-shadow 0.15s ease;display:inline-flex;align-items:center;gap:6px">
+              Request a quote <i class="ti ti-arrow-up-right" style="font-size:16px"></i>
+            </button>
+          </a>
+          <button style="background:transparent;color:#0E1117;border:0.5px solid #0E1117;font-family:inherit;font-size:15px;font-weight:500;padding:14px 24px;border-radius:7px;cursor:pointer;transition:background 0.15s ease;display:inline-flex;align-items:center;gap:6px">
+            <i class="ti ti-brand-whatsapp" style="font-size:16px"></i>
+            WhatsApp specialist
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: METRICS ROW
+         ===================================================================== -->
+    <section data-s="metrics" style="position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:#0F4C4C;color:#fff;overflow:hidden">
+      <!-- Diagonal texture overlay -->
+      <div style="position:absolute;inset:0;pointer-events:none;opacity:0.04;background-image:repeating-linear-gradient(135deg,#fff 0px,#fff 1px,transparent 1px,transparent 12px)"></div>
+      <div style="padding:36px 18px;text-align:center;border-right:0.5px solid rgba(255,255,255,0.1);position:relative">
+        <i class="ti ti-server" style="font-size:20px;color:#A5C5C2;opacity:0.7;display:block;margin-bottom:10px"></i>
+        <p style="font-family:'Geist Mono',monospace;font-size:42px;font-weight:700;margin:0;letter-spacing:-0.025em;line-height:1">2,500+</p>
+        <p style="font-size:12px;color:#A5C5C2;margin:10px 0 0;letter-spacing:0.04em">Servers delivered</p>
+      </div>
+      <div style="padding:36px 18px;text-align:center;border-right:0.5px solid rgba(255,255,255,0.1);position:relative">
+        <i class="ti ti-world" style="font-size:20px;color:#A5C5C2;opacity:0.7;display:block;margin-bottom:10px"></i>
+        <p style="font-family:'Geist Mono',monospace;font-size:42px;font-weight:700;margin:0;letter-spacing:-0.025em;line-height:1">6</p>
+        <p style="font-size:12px;color:#A5C5C2;margin:10px 0 0;letter-spacing:0.04em">GCC + Africa markets</p>
+      </div>
+      <div style="padding:36px 18px;text-align:center;border-right:0.5px solid rgba(255,255,255,0.1);position:relative">
+        <i class="ti ti-clock-24" style="font-size:20px;color:#A5C5C2;opacity:0.7;display:block;margin-bottom:10px"></i>
+        <p style="font-family:'Geist Mono',monospace;font-size:42px;font-weight:700;margin:0;letter-spacing:-0.025em;line-height:1">24h</p>
+        <p style="font-size:12px;color:#A5C5C2;margin:10px 0 0;letter-spacing:0.04em">Quote turnaround</p>
+      </div>
+      <div style="padding:36px 18px;text-align:center;position:relative">
+        <i class="ti ti-shield-check" style="font-size:20px;color:#A5C5C2;opacity:0.7;display:block;margin-bottom:10px"></i>
+        <p style="font-family:'Geist Mono',monospace;font-size:42px;font-weight:700;margin:0;letter-spacing:-0.025em;line-height:1">ISO 9001</p>
+        <p style="font-size:12px;color:#A5C5C2;margin:10px 0 0;letter-spacing:0.04em">QC audited</p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: STORY
+         ===================================================================== -->
+    <section style="padding:80px 36px;border-top:0.5px solid #E5E7EB">
+      <div data-g="story" style="display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;max-width:1100px;margin:0 auto">
+        <div>
+          <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 18px;display:inline-flex;align-items:center;gap:10px">
+            <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+            Our story
+          </p>
+          <h2 style="font-size:36px;font-weight:700;letter-spacing:-0.025em;margin:0 0 20px;line-height:1.1">From a Shenzhen office to a six-country reach.</h2>
+          <p style="font-size:15px;color:#4B5563;line-height:1.7;margin:0 0 14px">
+            We started in 2017 as a small sourcing desk for two GCC integrators who were tired of dealing with five middlemen per shipment. The promise was simple: one contract, one point of contact, one QC standard.
+          </p>
+          <p style="font-size:15px;color:#4B5563;line-height:1.7;margin:0 0 14px">
+            Eight years later, we've grown into a real operation &mdash; a warehouse in Shenzhen, engineers on staff, QC bench with burn-in stands, IOR/EOR partners across six countries. But the promise is still the same.
+          </p>
+          <p style="font-size:15px;color:#4B5563;line-height:1.7;margin:0">
+            No middlemen. No surprise invoices. Just hardware, delivered.
+          </p>
+        </div>
+        <div style="height:380px;background:linear-gradient(135deg,#F4F1EA 0%,#E4EBEA 100%);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0F4C4C">
+          <i class="ti ti-building-warehouse" style="font-size:64px;margin-bottom:14px"></i>
+          <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:0.06em">SHENZHEN OFFICE &middot; TEAM PHOTO PLACEHOLDER</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: QC TIERS
+         ===================================================================== -->
+    <section style="padding:80px 36px;background:#EFEEEA;border-top:0.5px solid #E5E7EB">
+      <div style="text-align:center;margin-bottom:52px">
+        <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 14px;display:inline-flex;align-items:center;gap:10px;justify-content:center">
+          <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+          QC depth &middot; the way we differ
+        </p>
+        <h2 style="font-size:40px;font-weight:700;letter-spacing:-0.03em;margin:0;line-height:1.1">
+          Three levels of quality control.<br>
+          <span style="color:#9CA3AF">Match the inspection to the project.</span>
+        </h2>
+        <p style="font-size:15px;color:#4B5563;max-width:580px;margin:18px auto 0;line-height:1.6">Most sourcers offer one. We adjust QC to project size and risk profile.</p>
+      </div>
+      <div data-g="tiers" style="display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;max-width:1080px;margin:0 auto;align-items:start">
+        <!-- Tier 1: Standard QC -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:26px;overflow:hidden;position:relative">
+          <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#E4EBEA"></div>
+          <p style="font-family:'Geist Mono',monospace;font-size:11px;color:#6B7280;margin:8px 0 14px;letter-spacing:0.08em">TIER 1</p>
+          <p style="font-size:20px;font-weight:700;margin:0 0 6px;letter-spacing:-0.02em">Standard QC</p>
+          <p style="font-size:13px;color:#6B7280;margin:0 0 18px">Included in every order</p>
+          <ul style="font-size:13px;color:#4B5563;line-height:1.9;margin:0 0 20px;padding-left:18px;list-style:disc">
+            <li>Functional test on supplier's bench in Shenzhen</li>
+            <li>Photo report (8&ndash;12 photos)</li>
+            <li>Burn-in for refurb hardware (4&ndash;8 hours)</li>
+            <li>Supplier-side serial number verification</li>
+            <li>Pre-shipment approval window</li>
+          </ul>
+          <div style="background:#F4F1EA;border-radius:8px;padding:12px 14px">
+            <p style="font-size:12px;font-weight:600;color:#0F4C4C;margin:0 0 2px">Best for</p>
+            <p style="font-size:12px;color:#4B5563;margin:0">Stock-pull orders, parts &lt; 20 units, repeat customers.</p>
+          </div>
+        </div>
+        <!-- Tier 2: Engineering review -->
+        <div style="background:#fff;border:2px solid #0F4C4C;border-radius:10px;padding:26px;position:relative;box-shadow:0 8px 28px rgba(15,76,76,0.07)">
+          <span style="position:absolute;top:-12px;left:20px;background:#0F4C4C;color:#fff;font-size:11px;font-weight:500;padding:4px 12px;border-radius:99px;letter-spacing:0.08em">MOST POPULAR</span>
+          <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#0F4C4C;border-radius:8px 8px 0 0"></div>
+          <p style="font-family:'Geist Mono',monospace;font-size:11px;color:#0F4C4C;margin:8px 0 14px;letter-spacing:0.08em;font-weight:600">TIER 2</p>
+          <p style="font-size:20px;font-weight:700;margin:0 0 6px;letter-spacing:-0.02em">Engineering review</p>
+          <p style="font-size:13px;color:#6B7280;margin:0 0 4px">$200 per project</p>
+          <p style="font-size:12px;color:#6B7280;margin:0 0 18px">For mid-size and BTO projects</p>
+          <ul style="font-size:13px;color:#4B5563;line-height:1.9;margin:0 0 20px;padding-left:18px;list-style:disc">
+            <li>Everything in Tier 1</li>
+            <li>Our engineer reviews supplier specs</li>
+            <li>Remote Q&amp;A with supplier engineering</li>
+            <li>BTO configuration validation</li>
+            <li>Compatibility check against your existing infra</li>
+            <li>48-hour burn-in (extended)</li>
+            <li>Detailed approval workflow before shipping</li>
+          </ul>
+          <div style="background:#E4EBEA;border-radius:8px;padding:12px 14px;margin-bottom:18px">
+            <p style="font-size:12px;font-weight:600;color:#0F4C4C;margin:0 0 2px">Best for</p>
+            <p style="font-size:12px;color:#4B5563;margin:0">Enterprise refresh, custom builds, GPU servers, 20&ndash;100 units.</p>
+          </div>
+          <a href="/quote/" style="text-decoration:none;display:block">
+            <button style="background:#0F4C4C;color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:500;padding:12px 20px;border-radius:7px;cursor:pointer;width:100%;transition:transform 0.15s ease,box-shadow 0.15s ease">
+              Request with Tier 2 QC
+            </button>
+          </a>
+        </div>
+        <!-- Tier 3: On-site inspector -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:26px;overflow:hidden;position:relative">
+          <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#6B7280;opacity:0.3"></div>
+          <p style="font-family:'Geist Mono',monospace;font-size:11px;color:#6B7280;margin:8px 0 14px;letter-spacing:0.08em">TIER 3</p>
+          <p style="font-size:20px;font-weight:700;margin:0 0 6px;letter-spacing:-0.02em">On-site inspector</p>
+          <p style="font-size:13px;color:#6B7280;margin:0 0 18px">From $1,500 per project</p>
+          <ul style="font-size:13px;color:#4B5563;line-height:1.9;margin:0 0 20px;padding-left:18px;list-style:disc">
+            <li>Everything in Tier 2</li>
+            <li>Our engineer flies to China</li>
+            <li>Physical inspection at supplier factory</li>
+            <li>Live video walkthrough with your team</li>
+            <li>Detailed acceptance report (10+ pages)</li>
+            <li>Witness packing and seal verification</li>
+          </ul>
+          <div style="background:#F4F1EA;border-radius:8px;padding:12px 14px">
+            <p style="font-size:12px;font-weight:600;color:#0F4C4C;margin:0 0 2px">Best for</p>
+            <p style="font-size:12px;color:#4B5563;margin:0">100+ unit projects, mission-critical, regulated industries.</p>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center;margin:32px 0 0;font-size:14px;color:#0F4C4C">
+        Not sure which tier? <a href="#" style="color:#0F4C4C;font-weight:500;text-decoration:underline">Talk to a specialist &rarr;</a>
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: OEM PACKAGING
+         ===================================================================== -->
+    <section style="padding:80px 36px;border-top:0.5px solid #E5E7EB">
+      <div data-g="oem" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1100px;margin:0 auto">
+        <div>
+          <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 18px;display:inline-flex;align-items:center;gap:10px">
+            <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+            OEM packaging
+          </p>
+          <h2 style="font-size:36px;font-weight:700;letter-spacing:-0.025em;margin:0 0 20px;line-height:1.1">Original hardware. Without the retail box.</h2>
+          <p style="font-size:15px;color:#4B5563;line-height:1.7;margin:0 0 14px">
+            Our equipment ships in antistatic OEM packaging, not branded retail boxes. RAM, motherboards, drives &mdash; same original parts from the same factory. The branded box just stays in the supply chain.
+          </p>
+          <p style="font-size:15px;color:#4B5563;line-height:1.7;margin:0 0 22px">
+            Why? Distributors buy bulk OEM stock from vendors at significant discount. The vendor sells "for system integration", not retail. Same chip, same serial number, same quality &mdash; just no glossy box.
+          </p>
+          <ul style="font-size:14px;color:#4B5563;line-height:1.9;margin:0;padding-left:20px;list-style:disc">
+            <li>Original components, never third-party clones</li>
+            <li>Direct from Shenzhen distribution centers</li>
+            <li>Up to 35% cost savings vs retail-box</li>
+            <li>Full vendor warranty when applicable + ours on top</li>
+          </ul>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <!-- Retail box placeholder -->
+          <div style="height:240px;background:#ECEFEC;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94A3A0">
+            <i class="ti ti-box" style="font-size:48px;margin-bottom:12px"></i>
+            <span style="font-size:13px">Retail box &middot; HPE</span>
+            <span style="font-size:11px;color:#94A3A0;margin-top:6px">$X.XX retail</span>
+          </div>
+          <!-- OEM antistatic placeholder -->
+          <div style="height:240px;background:#E4EBEA;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0F4C4C;position:relative">
+            <i class="ti ti-box-multiple" style="font-size:48px;margin-bottom:12px"></i>
+            <span style="font-size:13px;font-weight:500">OEM antistatic</span>
+            <span style="position:absolute;top:12px;right:12px;background:#0F4C4C;color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px;letter-spacing:0.04em">~35% less</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: WAREHOUSE
+         ===================================================================== -->
+    <section style="padding:80px 36px;background:#EFEEEA;border-top:0.5px solid #E5E7EB">
+      <div style="text-align:center;margin-bottom:40px;max-width:1100px;margin-left:auto;margin-right:auto">
+        <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 14px;display:inline-flex;align-items:center;gap:10px">
+          <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+          Inside our warehouse
+        </p>
+        <h2 style="font-size:36px;font-weight:700;letter-spacing:-0.025em;margin:0 0 14px;line-height:1.1">Not a trading desk. A real warehouse.</h2>
+        <p style="font-size:15px;color:#4B5563;max-width:580px;margin:0 auto;line-height:1.6">QC bench, burn-in stand, packing line, consolidation area. We can show you anything before it ships.</p>
+      </div>
+      <div style="max-width:1100px;margin:0 auto">
+        <!-- Large video placeholder -->
+        <div style="height:420px;background:#1F2937;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:10px;color:#fff">
+          <div style="position:absolute;left:22px;top:22px;background:rgba(0,0,0,0.6);padding:5px 12px;border-radius:5px;font-family:'Geist Mono',monospace;font-size:12px">VIDEO &middot; 1:24 &middot; WAREHOUSE WALKTHROUGH</div>
+          <i class="ti ti-player-play" style="font-size:72px;color:#fff;opacity:0.8"></i>
+        </div>
+        <!-- Thumbnail grid -->
+        <div data-g="wh-thumbs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+          <div style="height:140px;background:#ECEFEC;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94A3A0">
+            <i class="ti ti-photo" style="font-size:28px;margin-bottom:6px"></i>
+            <span style="font-size:11px">QC bench</span>
+          </div>
+          <div style="height:140px;background:#ECEFEC;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94A3A0">
+            <i class="ti ti-photo" style="font-size:28px;margin-bottom:6px"></i>
+            <span style="font-size:11px">Burn-in stand</span>
+          </div>
+          <div style="height:140px;background:#ECEFEC;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94A3A0">
+            <i class="ti ti-photo" style="font-size:28px;margin-bottom:6px"></i>
+            <span style="font-size:11px">Packing line</span>
+          </div>
+          <div style="height:140px;background:#ECEFEC;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#94A3A0">
+            <i class="ti ti-photo" style="font-size:28px;margin-bottom:6px"></i>
+            <span style="font-size:11px">+ 24 more</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: GEOGRAPHIC COVERAGE
+         ===================================================================== -->
+    <section style="padding:80px 36px;border-top:0.5px solid #E5E7EB">
+      <div style="text-align:center;margin-bottom:40px">
+        <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 14px;display:inline-flex;align-items:center;gap:10px;justify-content:center">
+          <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+          Geographic coverage
+        </p>
+        <h2 style="font-size:36px;font-weight:700;letter-spacing:-0.025em;margin:0;line-height:1.1">From Shenzhen to your data center.</h2>
+      </div>
+      <div style="max-width:1100px;margin:0 auto">
+        <!-- Animated SVG Map -->
+        <div style="height:360px;background:linear-gradient(135deg,#E4EBEA 0%,#F4F1EA 100%);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;overflow:hidden">
+          <svg viewBox="0 0 700 260" style="width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Shenzhen HQ: pulsating rings -->
+            <circle cx="520" cy="100" fill="none" stroke="#D97757" stroke-width="1.5" opacity="0.4">
+              <animate attributeName="r" values="14;22;14" dur="2.4s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.5;0.2;0.5" dur="2.4s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="520" cy="100" fill="none" stroke="#D97757" stroke-width="1" opacity="0.2">
+              <animate attributeName="r" values="26;38;26" dur="2.4s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.3;0.08;0.3" dur="2.4s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Shenzhen core dot -->
+            <circle cx="520" cy="100" r="8" fill="#D97757">
+              <animate attributeName="opacity" values="0.9;1;0.9" dur="1.6s" repeatCount="indefinite"/>
+            </circle>
+            <text x="520" y="75" font-family="'Geist',sans-serif" font-size="12" fill="#0E1117" text-anchor="middle" font-weight="700">Shenzhen HQ</text>
+
+            <!-- Route lines (dashed, animated) -->
+            <!-- Dubai -->
+            <line x1="520" y1="100" x2="340" y2="105" stroke="#0F4C4C" stroke-width="1.2" stroke-dasharray="4,4" style="animation:routeDash 1.2s linear infinite"/>
+            <!-- Riyadh -->
+            <line x1="520" y1="100" x2="310" y2="120" stroke="#0F4C4C" stroke-width="1.2" stroke-dasharray="4,4" style="animation:routeDash 1.4s linear infinite"/>
+            <!-- Lagos -->
+            <line x1="520" y1="100" x2="200" y2="170" stroke="#0F4C4C" stroke-width="1.2" stroke-dasharray="4,4" style="animation:routeDash 1.8s linear infinite"/>
+            <!-- Nairobi -->
+            <line x1="520" y1="100" x2="280" y2="180" stroke="#0F4C4C" stroke-width="1.2" stroke-dasharray="4,4" style="animation:routeDash 1.6s linear infinite"/>
+            <!-- Almaty -->
+            <line x1="520" y1="100" x2="380" y2="60" stroke="#0F4C4C" stroke-width="1.2" stroke-dasharray="4,4" style="animation:routeDash 1.5s linear infinite"/>
+            <!-- Jakarta -->
+            <line x1="520" y1="100" x2="560" y2="190" stroke="#0F4C4C" stroke-width="1.2" stroke-dasharray="4,4" style="animation:routeDash 1.3s linear infinite"/>
+
+            <!-- Route paths for parcel animation -->
+            <path id="routeDubai" d="M520,100 L340,105" fill="none" stroke="none"/>
+            <path id="routeRiyadh" d="M520,100 L310,120" fill="none" stroke="none"/>
+            <path id="routeLagos" d="M520,100 L200,170" fill="none" stroke="none"/>
+            <path id="routeNairobi" d="M520,100 L280,180" fill="none" stroke="none"/>
+            <path id="routeAlmaty" d="M520,100 L380,60" fill="none" stroke="none"/>
+            <path id="routeJakarta" d="M520,100 L560,190" fill="none" stroke="none"/>
+
+            <!-- Animated parcels traveling along routes -->
+            <circle r="4" fill="#D97757" opacity="0.85">
+              <animateMotion dur="3s" repeatCount="indefinite"><mpath href="#routeDubai"/></animateMotion>
+            </circle>
+            <circle r="4" fill="#D97757" opacity="0.85">
+              <animateMotion dur="3.5s" repeatCount="indefinite" begin="0.4s"><mpath href="#routeRiyadh"/></animateMotion>
+            </circle>
+            <circle r="4" fill="#D97757" opacity="0.85">
+              <animateMotion dur="5s" repeatCount="indefinite" begin="0.8s"><mpath href="#routeLagos"/></animateMotion>
+            </circle>
+            <circle r="4" fill="#D97757" opacity="0.85">
+              <animateMotion dur="4.5s" repeatCount="indefinite" begin="1.2s"><mpath href="#routeNairobi"/></animateMotion>
+            </circle>
+            <circle r="4" fill="#D97757" opacity="0.85">
+              <animateMotion dur="4s" repeatCount="indefinite" begin="0.6s"><mpath href="#routeAlmaty"/></animateMotion>
+            </circle>
+            <circle r="4" fill="#D97757" opacity="0.85">
+              <animateMotion dur="3.8s" repeatCount="indefinite" begin="1s"><mpath href="#routeJakarta"/></animateMotion>
+            </circle>
+
+            <!-- Destination dots + labels -->
+            <circle cx="340" cy="105" r="6" fill="#0F4C4C"/>
+            <text x="340" y="95" font-family="'Geist Mono',monospace" font-size="10" fill="#0F4C4C" text-anchor="middle" font-weight="500">Dubai 9d</text>
+
+            <circle cx="310" cy="120" r="6" fill="#0F4C4C"/>
+            <text x="310" y="138" font-family="'Geist Mono',monospace" font-size="10" fill="#0F4C4C" text-anchor="middle" font-weight="500">Riyadh 11d</text>
+
+            <circle cx="200" cy="170" r="6" fill="#0F4C4C"/>
+            <text x="200" y="160" font-family="'Geist Mono',monospace" font-size="10" fill="#0F4C4C" text-anchor="middle" font-weight="500">Lagos 38d</text>
+
+            <circle cx="280" cy="180" r="6" fill="#0F4C4C"/>
+            <text x="280" y="198" font-family="'Geist Mono',monospace" font-size="10" fill="#0F4C4C" text-anchor="middle" font-weight="500">Nairobi 32d</text>
+
+            <circle cx="380" cy="60" r="6" fill="#0F4C4C"/>
+            <text x="380" y="50" font-family="'Geist Mono',monospace" font-size="10" fill="#0F4C4C" text-anchor="middle" font-weight="500">Almaty 18d</text>
+
+            <circle cx="560" cy="190" r="6" fill="#0F4C4C"/>
+            <text x="560" y="208" font-family="'Geist Mono',monospace" font-size="10" fill="#0F4C4C" text-anchor="middle" font-weight="500">Jakarta 21d</text>
+          </svg>
+        </div>
+        <!-- Lead time cards -->
+        <div data-g="lead" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:18px;text-align:center;transition:transform 0.18s ease,box-shadow 0.18s ease"
+               onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+               onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+            <p style="font-family:'Geist Mono',monospace;font-size:12px;color:#6B7280;margin:0 0 6px;letter-spacing:0.06em">UAE &middot; KSA</p>
+            <p style="font-size:18px;font-weight:600;margin:0">9&ndash;11 days</p>
+          </div>
+          <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:18px;text-align:center;transition:transform 0.18s ease,box-shadow 0.18s ease"
+               onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+               onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+            <p style="font-family:'Geist Mono',monospace;font-size:12px;color:#6B7280;margin:0 0 6px;letter-spacing:0.06em">KAZAKHSTAN &middot; INDONESIA</p>
+            <p style="font-size:18px;font-weight:600;margin:0">18&ndash;21 days</p>
+          </div>
+          <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:18px;text-align:center;transition:transform 0.18s ease,box-shadow 0.18s ease"
+               onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+               onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+            <p style="font-family:'Geist Mono',monospace;font-size:12px;color:#6B7280;margin:0 0 6px;letter-spacing:0.06em">NIGERIA &middot; KENYA</p>
+            <p style="font-size:18px;font-weight:600;margin:0">32&ndash;38 days</p>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:12px;color:#6B7280;margin:18px 0 0;letter-spacing:0.02em">Lead times include IOR/EOR processing and customs clearance &middot; door-to-door.</p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8: TEAM
+         ===================================================================== -->
+    <section style="padding:80px 36px;background:#EFEEEA;border-top:0.5px solid #E5E7EB">
+      <div style="text-align:center;margin-bottom:40px">
+        <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 14px;display:inline-flex;align-items:center;gap:10px;justify-content:center">
+          <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+          Meet your sourcing team
+        </p>
+        <h2 style="font-size:36px;font-weight:700;letter-spacing:-0.025em;margin:0;line-height:1.1">The people behind every quote.</h2>
+      </div>
+      <div data-g="team" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:960px;margin:0 auto">
+        <!-- Anton K. -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:24px 16px;text-align:center;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <div style="width:84px;height:84px;border-radius:50%;margin:0 auto 16px;background:#E4EBEA;display:flex;align-items:center;justify-content:center;color:#0F4C4C">
+            <i class="ti ti-user" style="font-size:36px"></i>
+          </div>
+          <p style="font-size:14px;font-weight:600;margin:0 0 4px">Anton K.</p>
+          <p style="font-size:12px;color:#6B7280;margin:0;line-height:1.5">Founder &amp; BDM</p>
+        </div>
+        <!-- Wei L. -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:24px 16px;text-align:center;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <div style="width:84px;height:84px;border-radius:50%;margin:0 auto 16px;background:#FBEEE4;display:flex;align-items:center;justify-content:center;color:#A05A28">
+            <i class="ti ti-user" style="font-size:36px"></i>
+          </div>
+          <p style="font-size:14px;font-weight:600;margin:0 0 4px">Wei L.</p>
+          <p style="font-size:12px;color:#6B7280;margin:0;line-height:1.5">Lead engineer, Shenzhen QC</p>
+        </div>
+        <!-- Chen Z. -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:24px 16px;text-align:center;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <div style="width:84px;height:84px;border-radius:50%;margin:0 auto 16px;background:#E4EBEA;display:flex;align-items:center;justify-content:center;color:#0F4C4C">
+            <i class="ti ti-user" style="font-size:36px"></i>
+          </div>
+          <p style="font-size:14px;font-weight:600;margin:0 0 4px">Chen Z.</p>
+          <p style="font-size:12px;color:#6B7280;margin:0;line-height:1.5">Senior buyer, OEM channels</p>
+        </div>
+        <!-- Olga P. -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:24px 16px;text-align:center;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <div style="width:84px;height:84px;border-radius:50%;margin:0 auto 16px;background:#FBEEE4;display:flex;align-items:center;justify-content:center;color:#A05A28">
+            <i class="ti ti-user" style="font-size:36px"></i>
+          </div>
+          <p style="font-size:14px;font-weight:600;margin:0 0 4px">Olga P.</p>
+          <p style="font-size:12px;color:#6B7280;margin:0;line-height:1.5">Logistics, IOR/EOR network</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 9: COMPLIANCE
+         ===================================================================== -->
+    <section style="padding:80px 36px;border-top:0.5px solid #E5E7EB">
+      <div data-g="compliance" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:0 auto">
+        <!-- Left: Compliance -->
+        <div>
+          <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 16px;display:inline-flex;align-items:center;gap:10px">
+            <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+            Compliance
+          </p>
+          <h2 style="font-size:36px;font-weight:700;letter-spacing:-0.025em;margin:0 0 18px;line-height:1.1">Audited, registered, traceable.</h2>
+          <p style="font-size:14px;color:#4B5563;line-height:1.65;margin:0 0 22px">We publish every credential. If something looks off, ask &mdash; we'll send the documents.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <span style="background:#E4EBEA;color:#0F4C4C;font-family:'Geist Mono',monospace;font-size:12px;font-weight:600;padding:6px 13px;border-radius:99px">ISO 9001:2015</span>
+            <span style="background:#E4EBEA;color:#0F4C4C;font-family:'Geist Mono',monospace;font-size:12px;font-weight:600;padding:6px 13px;border-radius:99px">RoHS COMPLIANT</span>
+            <span style="background:#E4EBEA;color:#0F4C4C;font-family:'Geist Mono',monospace;font-size:12px;font-weight:600;padding:6px 13px;border-radius:99px">CN BUSINESS LIC.</span>
+            <span style="background:#E4EBEA;color:#0F4C4C;font-family:'Geist Mono',monospace;font-size:12px;font-weight:600;padding:6px 13px;border-radius:99px">DELL AUTHORIZED RESELLER</span>
+            <span style="background:#E4EBEA;color:#0F4C4C;font-family:'Geist Mono',monospace;font-size:12px;font-weight:600;padding:6px 13px;border-radius:99px">HPE PARTNER</span>
+          </div>
+        </div>
+        <!-- Right: Warranty -->
+        <div>
+          <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 16px;display:inline-flex;align-items:center;gap:10px">
+            <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+            What our warranty covers
+          </p>
+          <h2 style="font-size:36px;font-weight:700;letter-spacing:-0.025em;margin:0 0 18px;line-height:1.1">12 months. Spare parts cache nearby.</h2>
+          <ul style="font-size:14px;color:#4B5563;line-height:1.9;margin:0;padding-left:20px;list-style:disc">
+            <li>Hardware defect / failure &mdash; full replacement</li>
+            <li>RMA pickup from your data center</li>
+            <li>72-hour replacement turnaround in-region</li>
+            <li>Spare parts cache: Dubai, Lagos, Almaty</li>
+            <li>90-day no-questions return on refurb hardware</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 10: INDUSTRIES
+         ===================================================================== -->
+    <section style="padding:80px 36px;background:#EFEEEA;border-top:0.5px solid #E5E7EB">
+      <div style="text-align:center;margin-bottom:40px">
+        <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 14px;display:inline-flex;align-items:center;gap:10px;justify-content:center">
+          <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+          Industries we serve
+        </p>
+        <h2 style="font-size:36px;font-weight:700;letter-spacing:-0.025em;margin:0;line-height:1.1">Where we ship hardware.</h2>
+      </div>
+      <div data-g="industries" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1080px;margin:0 auto">
+        <!-- Telco -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:20px;display:flex;align-items:center;gap:14px;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <i class="ti ti-broadcast" style="font-size:32px;color:#0F4C4C"></i>
+          <div>
+            <p style="font-size:15px;font-weight:600;margin:0">Telco</p>
+            <p style="font-size:12px;color:#6B7280;margin:4px 0 0">Mobile operators, ISPs</p>
+          </div>
+        </div>
+        <!-- Banking & finance -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:20px;display:flex;align-items:center;gap:14px;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <i class="ti ti-building-bank" style="font-size:32px;color:#0F4C4C"></i>
+          <div>
+            <p style="font-size:15px;font-weight:600;margin:0">Banking &amp; finance</p>
+            <p style="font-size:12px;color:#6B7280;margin:4px 0 0">Trading floors, core banking</p>
+          </div>
+        </div>
+        <!-- Data centers -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:20px;display:flex;align-items:center;gap:14px;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <i class="ti ti-server-cog" style="font-size:32px;color:#0F4C4C"></i>
+          <div>
+            <p style="font-size:15px;font-weight:600;margin:0">Data centers</p>
+            <p style="font-size:12px;color:#6B7280;margin:4px 0 0">Colo, cloud, hosting</p>
+          </div>
+        </div>
+        <!-- Government -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:20px;display:flex;align-items:center;gap:14px;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <i class="ti ti-building-skyscraper" style="font-size:32px;color:#0F4C4C"></i>
+          <div>
+            <p style="font-size:15px;font-weight:600;margin:0">Government</p>
+            <p style="font-size:12px;color:#6B7280;margin:4px 0 0">Public sector, ministries</p>
+          </div>
+        </div>
+        <!-- Education -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:20px;display:flex;align-items:center;gap:14px;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <i class="ti ti-school" style="font-size:32px;color:#0F4C4C"></i>
+          <div>
+            <p style="font-size:15px;font-weight:600;margin:0">Education</p>
+            <p style="font-size:12px;color:#6B7280;margin:4px 0 0">Universities, research labs</p>
+          </div>
+        </div>
+        <!-- Industrial / SMB -->
+        <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:20px;display:flex;align-items:center;gap:14px;transition:transform 0.18s ease,box-shadow 0.18s ease"
+             onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(15,76,76,0.07)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+          <i class="ti ti-building-factory-2" style="font-size:32px;color:#0F4C4C"></i>
+          <div>
+            <p style="font-size:15px;font-weight:600;margin:0">Industrial / SMB</p>
+            <p style="font-size:12px;color:#6B7280;margin:4px 0 0">Factories, SaaS startups</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 11: PRICING MODEL
+         ===================================================================== -->
+    <section style="padding:80px 36px;background:#EFEEEA;border-top:0.5px solid #E5E7EB">
+      <div style="text-align:center;max-width:720px;margin:0 auto">
+        <p style="font-size:12px;color:#0F4C4C;text-transform:uppercase;letter-spacing:0.18em;font-weight:600;margin:0 0 14px;display:inline-flex;align-items:center;gap:10px">
+          <span style="display:inline-block;width:28px;height:1px;background:#0F4C4C"></span>
+          Pricing model
+        </p>
+        <h2 style="font-size:36px;font-weight:700;letter-spacing:-0.025em;margin:0 0 18px;line-height:1.1">Why we quote instead of listing prices.</h2>
+        <p style="font-size:15px;color:#4B5563;line-height:1.65;margin:0 0 14px">
+          Server hardware prices change weekly. A static price list would either be outdated by the time you read it, or padded with margin to absorb the volatility. Neither helps you.
+        </p>
+        <p style="font-size:15px;color:#4B5563;line-height:1.65;margin:0 0 36px">
+          Instead, we re-check live supplier stock and pricing for every BOM we receive. You get a quote that reflects the market today &mdash; with OEM and refurbished options side-by-side so you can decide.
+        </p>
+        <div data-g="pricing-pts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center">
+          <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:22px">
+            <i class="ti ti-chart-line" style="font-size:28px;color:#0F4C4C;display:block;margin-bottom:10px"></i>
+            <p style="font-size:14px;font-weight:600;margin:0 0 4px">Live pricing</p>
+            <p style="font-size:12px;color:#6B7280;margin:0;line-height:1.5">Re-checked with suppliers before every quote</p>
+          </div>
+          <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:22px">
+            <i class="ti ti-clock-bolt" style="font-size:28px;color:#0F4C4C;display:block;margin-bottom:10px"></i>
+            <p style="font-size:14px;font-weight:600;margin:0 0 4px">Quote in 24h</p>
+            <p style="font-size:12px;color:#6B7280;margin:0;line-height:1.5">Send your BOM, get pricing the next business day</p>
+          </div>
+          <div style="background:#fff;border:0.5px solid #E5E7EB;border-radius:10px;padding:22px">
+            <i class="ti ti-arrows-left-right" style="font-size:28px;color:#0F4C4C;display:block;margin-bottom:10px"></i>
+            <p style="font-size:14px;font-weight:600;margin:0 0 4px">OEM + refurb side-by-side</p>
+            <p style="font-size:12px;color:#6B7280;margin:0;line-height:1.5">Both options in one proposal so you can compare</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 12: FINAL CTA
+         ===================================================================== -->
+    <section data-s="cta" style="position:relative;background:#0F4C4C;color:#fff;padding:80px 36px;text-align:center;overflow:hidden;border-top:none">
+      <!-- Texture overlay -->
+      <div style="position:absolute;inset:0;pointer-events:none;opacity:0.04;background-image:repeating-linear-gradient(135deg,#fff 0px,#fff 1px,transparent 1px,transparent 12px)"></div>
+      <div style="position:relative;z-index:1;max-width:680px;margin:0 auto">
+        <h2 style="font-size:48px;font-weight:700;letter-spacing:-0.03em;margin:0 0 18px;line-height:1.05">Let's get you a quote.</h2>
+        <p style="font-size:17px;color:#A5C5C2;margin:0 0 36px;line-height:1.55">Tell us your BOM. We come back with OEM and refurb pricing side-by-side, plus door-to-door logistics.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="/quote/" style="text-decoration:none">
+            <button style="background:#D97757;color:#fff;border:none;font-family:inherit;font-size:15px;font-weight:500;padding:14px 28px;border-radius:7px;cursor:pointer;transition:transform 0.15s ease,box-shadow 0.15s ease;display:inline-flex;align-items:center;gap:6px">
+              Request a quote <i class="ti ti-arrow-up-right" style="font-size:16px"></i>
+            </button>
+          </a>
+          <button style="background:transparent;color:#fff;border:0.5px solid rgba(255,255,255,0.4);font-family:inherit;font-size:15px;font-weight:500;padding:14px 28px;border-radius:7px;cursor:pointer;transition:background 0.15s ease;display:inline-flex;align-items:center;gap:6px"
+                  onmouseover="this.style.background='rgba(255,255,255,0.08)'"
+                  onmouseout="this.style.background='transparent'">
+            <i class="ti ti-brand-whatsapp" style="font-size:16px"></i>
+            WhatsApp specialist
+          </button>
+        </div>
+        <p style="font-family:'Geist Mono',monospace;font-size:12px;color:#A5C5C2;margin:28px 0 0;letter-spacing:0.02em;opacity:0.8">
+          2,500+ servers &middot; 6 markets &middot; Shenzhen warehouse since 2017
+        </p>
+      </div>
+    </section>
+
+    <footer id="hw-footer"></footer>
+  </div></div>
+  <div id="hw-promo"></div>
+  <script src="/js/components.js" defer></script>
+</body>
+</html>

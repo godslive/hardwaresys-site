@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Quote — hardwaresys</title>
+  <meta name="description" content="Get a quote for Dell, HPE, Cisco, Lenovo servers. OEM or refurbished. Response within 24 hours.">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/fullwidth.css">
+</head>
+<body data-page="quote">
+  <div class="hw-wrap"><div class="hw-frame">
+    <div id="hw-alert"></div>
+    <header id="hw-header"></header>
+
+    <!-- ===== LAUNCHER SECTION ===== -->
+    <section class="q-launcher" id="q-launcher">
+      <h1 class="q-launcher__title">Request a quote.</h1>
+      <p class="q-launcher__sub">Tell us your BOM. We come back with pricing in 24 hours.</p>
+      <div class="q-launcher__buttons">
+        <button class="q-launcher__btn q-launcher__btn--terra" onclick="openModal('product')">
+          <i class="ti ti-server-2"></i> From product page
+        </button>
+        <button class="q-launcher__btn q-launcher__btn--teal" onclick="openModal('compare')">
+          From Compare (3 SKUs)
+        </button>
+        <button class="q-launcher__btn q-launcher__btn--deep" onclick="openModal('bom')">
+          From Send your BOM
+        </button>
+      </div>
+      <button class="q-launcher__text-btn" onclick="openModal('blank')">or open blank</button>
+    </section>
+
+    <footer id="hw-footer"></footer>
+  </div></div>
+
+  <script src="/js/components.js" defer></script>
+
+  <!-- ===== QUOTE MODAL ===== -->
+  <div class="qm-overlay" id="qm-overlay">
+    <div class="qm-panel">
+
+      <!-- MODAL HEADER -->
+      <div class="qm-head">
+        <div class="qm-head__left">
+          <span class="qm-head__wordmark">hardwaresys<span class="qm-dot"></span></span>
+          <span class="qm-head__label" id="qm-label">REQUEST A QUOTE</span>
+        </div>
+        <button class="qm-head__close" id="qm-close" aria-label="Close modal">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+
+      <!-- MODAL BODY -->
+      <div class="qm-body" id="qm-body">
+
+        <!-- STEP 1 — What you need -->
+        <div class="qm-step" id="qm-step-1">
+          <p class="qm-step-label">STEP 1 OF 4</p>
+          <p class="qm-eyebrow">What you need</p>
+          <h2 class="qm-step-h">Tell us what you're sourcing.</h2>
+          <p class="qm-step-sub">Start with the basics — we'll dig into specs in the next step.</p>
+
+          <label class="qm-field">Quote for</label>
+          <div class="qm-pills" data-group="quote-for">
+            <span class="pill active">OEM new</span>
+            <span class="pill terra-active"><i class="ti ti-percentage" style="font-size:12px"></i> Refurbished &middot; save 40%</span>
+            <span class="pill">Both (compare)</span>
+          </div>
+
+          <label class="qm-field">Category</label>
+          <div class="qm-pills" data-group="category">
+            <span class="pill active">Rack servers</span>
+            <span class="pill">Networking</span>
+            <span class="pill">Storage / SAN</span>
+            <span class="pill">Components</span>
+            <span class="pill">Workstations</span>
+            <span class="pill">Custom build</span>
+          </div>
+
+          <label class="qm-field">Brand preference</label>
+          <div class="qm-pills" data-group="brand">
+            <span class="pill active">Dell</span>
+            <span class="pill">HPE</span>
+            <span class="pill">Lenovo</span>
+            <span class="pill">Cisco</span>
+            <span class="pill">Supermicro</span>
+            <span class="pill">No preference</span>
+          </div>
+
+          <div class="qm-row">
+            <div>
+              <label class="qm-field" style="margin-top:0">Quantity</label>
+              <input type="number" class="qm-input" value="10">
+            </div>
+            <div>
+              <label class="qm-field" style="margin-top:0">Use case (optional)</label>
+              <select class="qm-input">
+                <option>Virtualization</option>
+                <option>Storage</option>
+                <option>GPU / AI</option>
+                <option>Edge</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 — Specs / BOM -->
+        <div class="qm-step qm-hidden" id="qm-step-2">
+          <p class="qm-step-label">STEP 2 OF 4</p>
+          <p class="qm-eyebrow">Specs / BOM</p>
+          <h2 class="qm-step-h">Drop the details.</h2>
+          <p class="qm-step-sub">Paste your BOM, upload a file, or describe what you need — we'll figure it out.</p>
+
+          <!-- Prefill banner (hidden by default) -->
+          <div class="qm-prefill-banner qm-hidden" id="qm-prefill-banner">
+            <i class="ti ti-info-circle" style="font-size:16px;flex-shrink:0"></i>
+            <span id="qm-prefill-text">Prefilled from your selection.</span>
+          </div>
+
+          <label class="qm-field" style="margin-top:0">Paste BOM or describe configuration</label>
+          <textarea class="qm-input qm-textarea" id="qm-bom-textarea" placeholder="2x Dell PowerEdge R740 &middot; 2U&#10;CPU: 2x Xeon Gold 6248R&#10;RAM: 384 GB DDR4-2933&#10;Storage: 8x 1.92 TB NVMe&#10;RAID: PERC H740P"></textarea>
+
+          <label class="qm-field">Or upload a file (BOM, spec sheet, project doc)</label>
+          <div class="qm-upload-zone" id="qm-upload-zone">
+            <i class="ti ti-cloud-upload" style="font-size:32px;color:var(--text-soft);display:block;margin-bottom:8px"></i>
+            <p style="font-size:13px;color:var(--text-muted);margin:0">Drop XLSX, PDF, DOCX &middot; or <span style="color:var(--teal);text-decoration:underline">browse</span></p>
+          </div>
+
+          <label class="qm-field">Special requirements (optional)</label>
+          <div class="qm-pills" data-group="reqs">
+            <span class="pill">Specific CPU model</span>
+            <span class="pill">RAM range</span>
+            <span class="pill">Storage capacity</span>
+            <span class="pill">GPU</span>
+            <span class="pill">Form factor</span>
+          </div>
+
+          <label class="qm-field">Target delivery date</label>
+          <input type="date" class="qm-input">
+        </div>
+
+        <!-- STEP 3 — Where & QC tier -->
+        <div class="qm-step qm-hidden" id="qm-step-3">
+          <p class="qm-step-label">STEP 3 OF 4</p>
+          <p class="qm-eyebrow">Where &amp; QC tier</p>
+          <h2 class="qm-step-h">Where it ships, how we check it.</h2>
+          <p class="qm-step-sub">Lead time and pricing depend on destination. QC tier is your call.</p>
+
+          <label class="qm-field" style="margin-top:0">Destination country</label>
+          <div class="qm-row">
+            <select class="qm-input">
+              <option>United Arab Emirates</option>
+              <option>Saudi Arabia</option>
+              <option>Kazakhstan</option>
+              <option>Nigeria</option>
+              <option>Kenya</option>
+              <option>Indonesia</option>
+              <option>Other</option>
+            </select>
+            <input type="text" class="qm-input" placeholder="Dubai &middot; or specify city">
+          </div>
+
+          <label class="qm-field">Delivery preference</label>
+          <div class="qm-pills" data-group="delivery" data-single="true">
+            <span class="pill active"><i class="ti ti-truck-delivery" style="font-size:13px"></i> Door-to-door (IOR/EOR included)</span>
+            <span class="pill">Pickup from Shenzhen</span>
+            <span class="pill">Quote both</span>
+          </div>
+
+          <label class="qm-field">Condition preference</label>
+          <div class="qm-pills" data-group="condition" data-single="true">
+            <span class="pill">OEM new</span>
+            <span class="pill">Refurbished Grade A</span>
+            <span class="pill">Refurbished Grade B</span>
+            <span class="pill terra-active"><i class="ti ti-check" style="font-size:13px"></i> Quote both</span>
+          </div>
+
+          <label class="qm-field">QC tier (matches your project size)</label>
+          <div class="qm-tier-row" id="qm-tier-row">
+            <div class="qm-tier-card" data-tier="1">
+              <div class="qm-tier-card__radio"></div>
+              <p class="qm-tier-card__label">TIER 1</p>
+              <p class="qm-tier-card__name">Standard</p>
+              <p class="qm-tier-card__price">Included &middot; $0</p>
+            </div>
+            <div class="qm-tier-card active" data-tier="2">
+              <div class="qm-tier-card__radio"></div>
+              <p class="qm-tier-card__label qm-tier-card__label--rec">TIER 2 &middot; RECOMMENDED</p>
+              <p class="qm-tier-card__name">Engineering review</p>
+              <p class="qm-tier-card__price">$200 / project</p>
+            </div>
+            <div class="qm-tier-card" data-tier="3">
+              <div class="qm-tier-card__radio"></div>
+              <p class="qm-tier-card__label">TIER 3</p>
+              <p class="qm-tier-card__name">On-site inspector</p>
+              <p class="qm-tier-card__price">From $1,500</p>
+            </div>
+          </div>
+
+          <label class="qm-field">Budget range (optional)</label>
+          <select class="qm-input">
+            <option>Open — quote me anyway</option>
+            <option>Under $10k</option>
+            <option>$10k–$50k</option>
+            <option>$50k–$200k</option>
+            <option>$200k+</option>
+          </select>
+        </div>
+
+        <!-- STEP 4 — Contact info -->
+        <div class="qm-step qm-hidden" id="qm-step-4">
+          <p class="qm-step-label">STEP 4 OF 4 — LAST ONE</p>
+          <p class="qm-eyebrow">Contact info</p>
+          <h2 class="qm-step-h">Where do we send the quote?</h2>
+          <p class="qm-step-sub">Work email + phone preferred. We respond within 24 business hours.</p>
+
+          <div class="qm-row">
+            <div>
+              <label class="qm-field" style="margin-top:0">Full name *</label>
+              <input type="text" class="qm-input" placeholder="Mohamed Al-Sayed">
+            </div>
+            <div>
+              <label class="qm-field" style="margin-top:0">Company *</label>
+              <input type="text" class="qm-input" placeholder="Your company">
+            </div>
+          </div>
+
+          <div class="qm-row">
+            <div>
+              <label class="qm-field" style="margin-top:0">Work email *</label>
+              <input type="email" class="qm-input" placeholder="you@company.com">
+            </div>
+            <div>
+              <label class="qm-field" style="margin-top:0">Phone (with code) *</label>
+              <input type="tel" class="qm-input" placeholder="+966 5X XXX XXXX">
+            </div>
+          </div>
+
+          <div class="qm-row">
+            <div>
+              <label class="qm-field" style="margin-top:0">Job title</label>
+              <input type="text" class="qm-input" placeholder="Procurement Lead">
+            </div>
+            <div>
+              <label class="qm-field" style="margin-top:0">WhatsApp same as phone?</label>
+              <select class="qm-input">
+                <option>Yes</option>
+                <option>No — specify below</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="qm-field" style="margin-top:0">Procurement reference (optional)</label>
+            <input type="text" class="qm-input" placeholder="PO-2026-0042 or internal ref">
+          </div>
+
+          <div class="qm-checkbox-wrap">
+            <label class="qm-checkbox-label">
+              <input type="checkbox" checked class="qm-checkbox-input">
+              <span><strong>Send me OEM and refurb quotes side-by-side</strong> — most customers compare. Adds zero time.</span>
+            </label>
+          </div>
+
+          <p class="qm-privacy-note">By submitting, you agree to be contacted by hardwaresys sales. No spam, no newsletter, no resale of your data. <a href="#" style="color:var(--teal)">Privacy &rarr;</a></p>
+        </div>
+
+        <!-- SUCCESS SCREEN -->
+        <div class="qm-step qm-hidden" id="qm-step-success" style="text-align:center;padding:20px 0 10px">
+          <div class="qm-success-icon">
+            <i class="ti ti-check" style="font-size:40px"></i>
+          </div>
+          <h2 class="qm-step-h" style="font-size:30px">We've got it.</h2>
+          <p class="qm-step-sub" style="margin:0 auto 26px;max-width:420px">Quote request received. We'll come back within <strong style="color:var(--text)">24 business hours</strong>.</p>
+
+          <div class="qm-next-steps">
+            <p class="qm-next-steps__label">WHAT HAPPENS NEXT</p>
+            <div class="qm-next-steps__item">
+              <span class="qm-next-steps__num">1</span>
+              <p><strong>Engineer reviews your BOM</strong> &middot; within 2 hours</p>
+            </div>
+            <div class="qm-next-steps__item">
+              <span class="qm-next-steps__num">2</span>
+              <p><strong>We ping verified suppliers</strong> for stock + best price &middot; 12-18 hours</p>
+            </div>
+            <div class="qm-next-steps__item">
+              <span class="qm-next-steps__num">3</span>
+              <p><strong>Full quote (OEM + refurb) lands in your inbox</strong> + QC plan &middot; within 24h</p>
+            </div>
+          </div>
+
+          <p style="font-size:14px;color:var(--text-muted);margin:0 0 16px">Need it sooner?</p>
+          <div class="qm-success-actions">
+            <button class="qm-btn-outline"><i class="ti ti-brand-whatsapp" style="font-size:15px"></i> WhatsApp specialist</button>
+            <button class="qm-btn-outline"><i class="ti ti-phone" style="font-size:15px"></i> Call for urgent</button>
+          </div>
+          <p class="qm-request-id">REQUEST ID &middot; #HW-2026-06-03-001</p>
+        </div>
+      </div>
+
+      <!-- MODAL FOOTER -->
+      <div class="qm-foot">
+        <button class="qm-btn-back" id="qm-back" disabled>
+          <i class="ti ti-arrow-left" style="font-size:15px"></i> Back
+        </button>
+        <div class="qm-progress" id="qm-progress">
+          <span class="cur"></span><span></span><span></span><span></span>
+        </div>
+        <button class="qm-btn-next" id="qm-next">
+          Continue <i class="ti ti-arrow-right" style="font-size:15px"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAGE STYLES ===== -->
+  <style>
+    /* ----------------------------------------------------------------
+       LAUNCHER SECTION
+       ---------------------------------------------------------------- */
+    .q-launcher {
+      padding: 80px 36px;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .q-launcher__title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+      line-height: 1.1;
+    }
+    .q-launcher__sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0 0 32px;
+      line-height: 1.55;
+    }
+    .q-launcher__buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .q-launcher__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 13px 22px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .q-launcher__btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    .q-launcher__btn--terra { background: var(--terracotta); }
+    .q-launcher__btn--teal  { background: var(--teal-bg); color: var(--teal); }
+    .q-launcher__btn--teal:hover { box-shadow: 0 6px 18px rgba(15,76,76,0.15); }
+    .q-launcher__btn--deep  { background: var(--bg-deep); }
+    .q-launcher__text-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-soft);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding: 8px 12px;
+    }
+    .q-launcher__text-btn:hover { color: var(--text); }
+
+    /* ----------------------------------------------------------------
+       MODAL OVERLAY
+       ---------------------------------------------------------------- */
+    .qm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14,17,23,0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .qm-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ----------------------------------------------------------------
+       MODAL PANEL
+       ---------------------------------------------------------------- */
+    .qm-panel {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(12px);
+      transition: transform 0.3s ease;
+    }
+    .qm-overlay.is-open .qm-panel {
+      transform: translateY(0);
+    }
+
+    /* ----------------------------------------------------------------
+       MODAL HEADER
+       ---------------------------------------------------------------- */
+    .qm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 0.5px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .qm-head__left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .qm-head__wordmark {
+      font-family: 'Geist', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.045em;
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .qm-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      display: inline-block;
+      margin-left: 2px;
+      margin-bottom: 3px;
+    }
+    .qm-head__label {
+      font-family: 'Geist Mono', monospace;
+      font-size: 12px;
+      color: var(--text-soft);
+      letter-spacing: 0.06em;
+    }
+    .qm-head__close {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--text-soft);
+      background: none;
+      border: none;
+      font-size: 20px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .qm-head__close:hover {
+      background: var(--bg-alt);
+      color: var(--text);
+    }
+
+    /* ----------------------------------------------------------------
+       MODAL BODY
+       ---------------------------------------------------------------- */
+    .qm-body {
+      padding: 28px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* ----------------------------------------------------------------
+       MODAL FOOTER
+       ---------------------------------------------------------------- */
+    .qm-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-top: 0.5px solid var(--border);
+      background: #fff;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ----------------------------------------------------------------
+       PROGRESS BAR
+       ---------------------------------------------------------------- */
+    .qm-progress {
+      display: flex;
+      gap: 5px;
+      flex: 1;
+      margin: 0 16px;
+    }
+    .qm-progress span {
+      flex: 1;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      transition: background 0.25s ease;
+    }
+    .qm-progress span.done { background: var(--terracotta); }
+    .qm-progress span.cur  { background: var(--teal); }
+
+    /* ----------------------------------------------------------------
+       STEP TYPOGRAPHY
+       ---------------------------------------------------------------- */
+    .qm-step-label {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      color: var(--text-soft);
+      margin: 0 0 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .qm-eyebrow {
+      font-size: 12px;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .qm-step-h {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+    .qm-step-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 22px;
+    }
+    .qm-field {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin: 14px 0 8px;
+    }
+    .qm-hidden { display: none !important; }
+
+    /* ----------------------------------------------------------------
+       FORM INPUTS
+       ---------------------------------------------------------------- */
+    .qm-input {
+      background: #fff;
+      border: 0.5px solid var(--border);
+      border-radius: 7px;
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--text);
+      font-family: inherit;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s ease;
+      appearance: auto;
+    }
+    .qm-input:focus { border-color: var(--teal); }
+    .qm-textarea {
+      resize: vertical;
+      min-height: 120px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .qm-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    /* ----------------------------------------------------------------
+       PILLS
+       ---------------------------------------------------------------- */
+    .qm-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .qm-pills .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 0.5px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .qm-pills .pill:hover { border-color: var(--text-soft); }
+    .qm-pills .pill.active {
+      background: var(--teal-bg);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .qm-pills .pill.terra-active {
+      background: var(--terracotta-bg);
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+    }
+
+    /* ----------------------------------------------------------------
+       TIER CARDS
+       ---------------------------------------------------------------- */
+    .qm-tier-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .qm-tier-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+    .qm-tier-card:hover { border-color: var(--text-soft); }
+    .qm-tier-card.active {
+      border: 2px solid var(--teal);
+      padding: 15px;
+      background: var(--teal-bg);
+    }
+    .qm-tier-card__radio {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      transition: all 0.15s ease;
+    }
+    .qm-tier-card.active .qm-tier-card__radio {
+      border-color: var(--teal);
+      border-width: 5px;
+    }
+    .qm-tier-card__label {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      color: var(--text-soft);
+      margin: 0 0 8px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .qm-tier-card__label--rec { color: var(--teal); }
+    .qm-tier-card__name {
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+    .qm-tier-card__price {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin: 0;
+    }
+
+    /* ----------------------------------------------------------------
+       UPLOAD ZONE
+       ---------------------------------------------------------------- */
+    .qm-upload-zone {
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .qm-upload-zone:hover {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+    }
+    .qm-upload-zone.is-highlight {
+      border-color: var(--terracotta);
+      background: var(--terracotta-bg);
+    }
+
+    /* ----------------------------------------------------------------
+       PREFILL BANNER
+       ---------------------------------------------------------------- */
+    .qm-prefill-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--teal-bg);
+      color: var(--teal);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    /* ----------------------------------------------------------------
+       CHECKBOX
+       ---------------------------------------------------------------- */
+    .qm-checkbox-wrap {
+      background: var(--sand);
+      border-radius: 7px;
+      padding: 14px 16px;
+      margin: 18px 0;
+    }
+    .qm-checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      margin: 0;
+      font-size: 13px;
+      color: #5C5346;
+      line-height: 1.6;
+    }
+    .qm-checkbox-input {
+      accent-color: var(--teal);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .qm-privacy-note {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* ----------------------------------------------------------------
+       BUTTONS
+       ---------------------------------------------------------------- */
+    .qm-btn-next {
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 22px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+    .qm-btn-next:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(217,119,87,0.28);
+    }
+    .qm-btn-back {
+      background: transparent;
+      color: var(--text-soft);
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 7px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .qm-btn-back:hover { background: var(--bg-alt); color: var(--text); }
+    .qm-btn-back:disabled { opacity: 0.4; cursor: not-allowed; }
+    .qm-btn-back:disabled:hover { background: transparent; color: var(--text-soft); }
+
+    .qm-btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 0.5px solid var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .qm-btn-outline:hover { background: var(--bg-alt); }
+
+    /* ----------------------------------------------------------------
+       SUCCESS SCREEN
+       ---------------------------------------------------------------- */
+    .qm-success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--teal-bg);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .qm-next-steps {
+      text-align: left;
+      background: var(--sand);
+      border-radius: 8px;
+      padding: 20px 22px;
+      max-width: 480px;
+      margin: 0 auto 22px;
+    }
+    .qm-next-steps__label {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      color: #7C5A3A;
+      margin: 0 0 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .qm-next-steps__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .qm-next-steps__item:last-child { margin-bottom: 0; }
+    .qm-next-steps__item p {
+      font-size: 13px;
+      color: #5C5346;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .qm-next-steps__num {
+      font-family: 'Geist Mono', monospace;
+      background: var(--teal-bg);
+      color: var(--teal);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .qm-success-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .qm-request-id {
+      font-family: 'Geist Mono', monospace;
+      font-size: 12px;
+      color: var(--text-soft);
+      margin: 0;
+    }
+
+    /* ----------------------------------------------------------------
+       RESPONSIVE
+       ---------------------------------------------------------------- */
+    @media (max-width: 600px) {
+      .q-launcher { padding: 48px 22px; }
+      .q-launcher__title { font-size: 26px; }
+      .q-launcher__buttons { flex-direction: column; align-items: stretch; }
+      .qm-overlay { padding: 0; }
+      .qm-panel { border-radius: 0; max-height: 100vh; height: 100vh; }
+      .qm-head { padding: 16px 18px; }
+      .qm-body { padding: 22px 18px; }
+      .qm-foot { padding: 14px 18px; flex-wrap: wrap; }
+      .qm-progress { order: -1; width: 100%; margin: 0 0 8px; }
+      .qm-row { grid-template-columns: 1fr; }
+      .qm-tier-row { grid-template-columns: 1fr; }
+      .qm-step-h { font-size: 22px; }
+      .qm-pills .pill { font-size: 12px; padding: 6px 12px; }
+    }
+  </style>
+
+  <!-- ===== WIZARD JAVASCRIPT ===== -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---- DOM refs ---- */
+    var overlay     = document.getElementById('qm-overlay');
+    var btnNext     = document.getElementById('qm-next');
+    var btnBack     = document.getElementById('qm-back');
+    var progressBar = document.getElementById('qm-progress');
+    var headerLabel = document.getElementById('qm-label');
+    var closeBtn    = document.getElementById('qm-close');
+
+    var steps = ['qm-step-1', 'qm-step-2', 'qm-step-3', 'qm-step-4', 'qm-step-success'];
+    var current = 0;
+
+    /* ================================================================
+       PILL TOGGLING
+       ================================================================ */
+    document.querySelectorAll('.qm-pills').forEach(function (group) {
+      var isSingle = group.dataset.single === 'true';
+      group.addEventListener('click', function (e) {
+        var pill = e.target.closest('.pill');
+        if (!pill) return;
+
+        if (isSingle) {
+          /* single-select: deactivate siblings, activate clicked */
+          group.querySelectorAll('.pill').forEach(function (p) {
+            p.classList.remove('active', 'terra-active');
+          });
+          /* keep terra-active if pill originally had it */
+          if (pill.dataset.terra === 'true' || pill.innerHTML.indexOf('ti-check') !== -1 || pill.innerHTML.indexOf('ti-percentage') !== -1) {
+            pill.classList.add('terra-active');
+          } else {
+            pill.classList.add('active');
+          }
+        } else {
+          /* multi-select: toggle */
+          if (pill.classList.contains('terra-active')) {
+            pill.classList.remove('terra-active');
+          } else if (pill.classList.contains('active')) {
+            pill.classList.remove('active');
+          } else {
+            pill.classList.add('active');
+          }
+        }
+      });
+    });
+
+    /* ================================================================
+       TIER CARD TOGGLING (single-select)
+       ================================================================ */
+    document.querySelectorAll('.qm-tier-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        card.parentElement.querySelectorAll('.qm-tier-card').forEach(function (c) {
+          c.classList.remove('active');
+        });
+        card.classList.add('active');
+      });
+    });
+
+    /* ================================================================
+       OPEN MODAL
+       ================================================================ */
+    window.openModal = function (mode) {
+      current = 0;
+      render();
+      applyPrefill(mode || 'blank');
+      overlay.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    /* ================================================================
+       APPLY PREFILL
+       ================================================================ */
+    function applyPrefill(mode) {
+      var banner    = document.getElementById('qm-prefill-banner');
+      var bannerTxt = document.getElementById('qm-prefill-text');
+      var textarea  = document.getElementById('qm-bom-textarea');
+      var upload    = document.getElementById('qm-upload-zone');
+
+      /* Reset */
+      banner.classList.add('qm-hidden');
+      upload.classList.remove('is-highlight');
+      textarea.value = '';
+
+      switch (mode) {
+        case 'product':
+          banner.classList.remove('qm-hidden');
+          bannerTxt.textContent = 'Prefilled from product page: Dell PowerEdge R740.';
+          textarea.value = '2x Dell PowerEdge R740 · 2U\nCPU: 2x Xeon Gold 6248R\nRAM: 384 GB DDR4-2933\nStorage: 8x 1.92 TB NVMe\nRAID: PERC H740P';
+          break;
+        case 'compare':
+          banner.classList.remove('qm-hidden');
+          bannerTxt.textContent = 'Prefilled from Compare: 3 SKUs selected.';
+          textarea.value = 'From Compare:\n1. Dell PowerEdge R740 (2U)\n2. HPE ProLiant DL380 Gen10 (2U)\n3. Lenovo ThinkSystem SR650 (2U)\n\nPlease quote all three with matching specs.';
+          break;
+        case 'bom':
+          banner.classList.remove('qm-hidden');
+          bannerTxt.textContent = 'Upload your BOM file below.';
+          upload.classList.add('is-highlight');
+          break;
+        default:
+          /* blank — no prefill */
+          break;
+      }
+    }
+
+    /* ================================================================
+       CLOSE MODAL
+       ================================================================ */
+    function closeModal() {
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+        closeModal();
+      }
+    });
+
+    /* ================================================================
+       RENDER STEP
+       ================================================================ */
+    function render() {
+      /* Show/hide steps */
+      steps.forEach(function (id, i) {
+        var el = document.getElementById(id);
+        if (i === current) {
+          el.classList.remove('qm-hidden');
+        } else {
+          el.classList.add('qm-hidden');
+        }
+      });
+
+      /* Scroll body to top */
+      var body = document.getElementById('qm-body');
+      if (body) body.scrollTop = 0;
+
+      /* Progress bar */
+      var bars = progressBar.querySelectorAll('span');
+      bars.forEach(function (b, i) {
+        b.className = '';
+        if (i < current) b.classList.add('done');
+        if (i === current && current < 4) b.classList.add('cur');
+      });
+      progressBar.style.display = (current === 4) ? 'none' : 'flex';
+
+      /* Button states */
+      btnBack.disabled = (current === 0);
+
+      if (current === 4) {
+        /* Success screen */
+        btnNext.innerHTML = 'Close';
+        btnNext.dataset.mode = 'close';
+        btnBack.innerHTML = 'Submit another quote';
+        btnBack.disabled = false;
+        btnBack.dataset.mode = 'restart';
+        headerLabel.textContent = 'REQUEST RECEIVED';
+        headerLabel.style.color = 'var(--teal)';
+        headerLabel.style.fontWeight = '600';
+      } else if (current === 3) {
+        /* Last step — submit */
+        btnNext.innerHTML = 'Send quote request →';
+        btnNext.dataset.mode = 'submit';
+        btnBack.innerHTML = '<i class="ti ti-arrow-left" style="font-size:15px"></i> Back';
+        btnBack.dataset.mode = 'back';
+        headerLabel.textContent = 'REQUEST A QUOTE';
+        headerLabel.style.color = 'var(--text-soft)';
+        headerLabel.style.fontWeight = '400';
+      } else {
+        /* Steps 1-2 */
+        btnNext.innerHTML = 'Continue <i class="ti ti-arrow-right" style="font-size:15px"></i>';
+        btnNext.dataset.mode = 'next';
+        btnBack.innerHTML = '<i class="ti ti-arrow-left" style="font-size:15px"></i> Back';
+        btnBack.dataset.mode = 'back';
+        headerLabel.textContent = 'REQUEST A QUOTE';
+        headerLabel.style.color = 'var(--text-soft)';
+        headerLabel.style.fontWeight = '400';
+      }
+    }
+
+    /* ================================================================
+       NAVIGATION
+       ================================================================ */
+    btnNext.addEventListener('click', function () {
+      var mode = btnNext.dataset.mode || 'next';
+      if (mode === 'close') {
+        closeModal();
+        current = 0;
+        render();
+      } else if (mode === 'submit') {
+        current = 4;
+        render();
+      } else if (current < 3) {
+        current++;
+        render();
+      }
+    });
+
+    btnBack.addEventListener('click', function () {
+      var mode = btnBack.dataset.mode || 'back';
+      if (mode === 'restart') {
+        current = 0;
+        render();
+      } else if (current > 0 && current < 4) {
+        current--;
+        render();
+      }
+    });
+
+    /* ================================================================
+       AUTO-OPEN ON PAGE LOAD (blank mode)
+       ================================================================ */
+    render();
+    window.addEventListener('DOMContentLoaded', function () {
+      /* Small delay so components.js can inject header/footer first */
+      setTimeout(function () {
+        openModal('blank');
+      }, 100);
+    });
+
+    /* If DOM already loaded (script at bottom of body) */
+    if (document.readyState !== 'loading') {
+      setTimeout(function () {
+        openModal('blank');
+      }, 100);
+    }
+  })();
+  </script>
+</body>
+</html>

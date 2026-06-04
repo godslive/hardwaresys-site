@@ -1,0 +1,25 @@
+/* Full-width override — removes the centered "frame" layout */
+html, body {
+  overflow-x: hidden;
+}
+body {
+  background: var(--bg) !important;
+  padding-bottom: 80px;
+}
+.hw-wrap {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.hw-frame {
+  max-width: none !important;
+  width: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* WhatsApp icon — inherit text color, not brand green */
+.ti-brand-whatsapp {
+  color: inherit !important;
+}
